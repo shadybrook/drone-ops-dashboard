@@ -1,7 +1,5 @@
-import React from 'react';
-
 // Enhanced chart components with dark theme and data visualization
-export const LineChart = ({ children, data }: any) => (
+export const LineChart = ({ children: _children, data: _data }: any) => (
   <div className="w-full h-full relative bg-gray-800 border border-gray-700 rounded p-2">
     <svg className="w-full h-full">
       <defs>
@@ -22,8 +20,8 @@ export const LineChart = ({ children, data }: any) => (
   </div>
 );
 
-export const Line = ({ dataKey, stroke, strokeWidth, dot, type }: any) => <div />;
-export const AreaChart = ({ children, data }: any) => (
+export const Line = (_props: any) => <div />;
+export const AreaChart = ({ children: _children, data: _data }: any) => (
   <div className="w-full h-full relative bg-gray-800 border border-gray-700 rounded p-2">
     <svg className="w-full h-full">
       <defs>
@@ -41,17 +39,17 @@ export const AreaChart = ({ children, data }: any) => (
     </svg>
   </div>
 );
-export const Area = ({ dataKey, fill, stroke }: any) => <div />;
-export const XAxis = ({ dataKey, tick }: any) => <div />;
-export const YAxis = ({ tick, domain }: any) => <div />;
-export const Tooltip = ({ formatter }: any) => <div />;
+export const Area = (_props: any) => <div />;
+export const XAxis = (_props: any) => <div />;
+export const YAxis = (_props: any) => <div />;
+export const Tooltip = (_props: any) => <div />;
 export const ResponsiveContainer = ({ children, width, height }: any) => (
   <div style={{ width, height }} className="relative">
     {children}
   </div>
 );
-export const CartesianGrid = ({ strokeDasharray, stroke }: any) => <div />;
-export const BarChart = ({ children, data }: any) => (
+export const CartesianGrid = (_props: any) => <div />;
+export const BarChart = ({ children: _children, data: _data }: any) => (
   <div className="w-full h-full relative bg-gray-800 border border-gray-700 rounded p-2">
     <svg className="w-full h-full">
       <rect x="20" y="40" width="15" height="30" fill="#3b82f6" rx="2"/>
@@ -63,4 +61,4 @@ export const BarChart = ({ children, data }: any) => (
     <div className="absolute bottom-1 right-1 text-xs text-gray-500">Power Usage</div>
   </div>
 );
-export const Bar = ({ dataKey, fill, radius }: any) => <div />;
+export const Bar = (_props: any) => <div />;

@@ -2,17 +2,17 @@ import React, { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { Input } from "@/components/ui/input";
+
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
 import { Separator } from "@/components/ui/separator";
 import { Progress } from "@/components/ui/progress";
-import { LineChart, Line, AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, BarChart, Bar } from "@/components/ui/charts";
+import { LineChart, Line, Tooltip, ResponsiveContainer, CartesianGrid, BarChart, Bar, XAxis, YAxis } from "@/components/ui/charts";
 import { 
-  Cpu, Shield, Battery, Activity, Satellite, Radio, Thermometer, 
+  Cpu, Battery, Activity, Satellite, Radio, 
   Gauge, AlertTriangle, CheckCircle, WifiOff, Signal, Download, 
-  Upload, RefreshCw, Settings, Power, Zap, Wind, Navigation,
-  Plane, Target, Clock, MapPin, Eye, HardDrive
+  Upload, RefreshCw, Settings, Power, Zap, Navigation,
+  Plane, Target, MapPin, Eye, HardDrive
 } from "@/components/ui/icons";
 
 // Realistic telemetry data
@@ -136,7 +136,13 @@ function FlightMap() {
   // Import Leaflet CSS
   React.useEffect(() => {
     if (typeof window !== 'undefined') {
-      import('leaflet/dist/leaflet.css');
+      // Dynamic import of Leaflet CSS
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+      link.integrity = 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';
+      link.crossOrigin = '';
+      document.head.appendChild(link);
     }
   }, []);
 
@@ -402,7 +408,7 @@ export default function DroneOpsPanel() {
                               strokeWidth={2}
                               dot={false}
                             />
-                            <Tooltip formatter={(value) => [`${value}m`, "Altitude"]} />
+                            <Tooltip formatter={(value: any) => [`${value}m`, "Altitude"]} />
                           </LineChart>
                         </ResponsiveContainer>
                       </div>
@@ -761,7 +767,7 @@ export default function DroneOpsPanel() {
                             <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                             <XAxis dataKey="system" tick={{ fontSize: 10 }} />
                             <YAxis tick={{ fontSize: 10 }} />
-                            <Tooltip formatter={(value) => [`${value}A`, "Current Draw"]} />
+                            <Tooltip formatter={(value: any) => [`${value}A`, "Current Draw"]} />
                             <Bar dataKey="current" fill="#3b82f6" radius={[2, 2, 0, 0]} />
                           </BarChart>
                         </ResponsiveContainer>
